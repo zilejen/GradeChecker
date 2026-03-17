@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Checker</title>
+
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-512.png">
+
+  
+  <meta name="theme-color" content="#198754">
+
+  <style>
+    
+    #teacher {
+      border: 2px solid red;
+    }
+
+    #teacher:focus {
+      border-color: darkred;
+      box-shadow: 0 0 5px red;
+    }
+
+    
+    #student {
+      border: 2px solid blue;
+    }
+
+    #student:focus {
+      border-color: darkblue;
+      box-shadow: 0 0 5px blue;
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+
+  <div class="text-center py-4">
+    <h1 class="fw-bold">Grade Checker</h1>
+  </div>
+
+  
+  <div class="d-flex justify-content-center">
+    <div class="card shadow p-4" style="width: 320px;">
+      
+      <input type="text" id="teacher" class="form-control mb-2" placeholder="Teacher Name">
+      <input type="text" id="student" class="form-control mb-2" placeholder="Student Name">
+      <input type="number" id="grade" class="form-control mb-3" placeholder="Enter Grade">
+
+      <button class="btn btn-success w-100" onclick="checkGrade()">Check Result</button>
+
+      <div id="result" class="mt-3 text-center fw-bold"></div>
+    </div>
+  </div>
+
+  <script>
+    function checkGrade() {
+      const teacher = document.getElementById("teacher").value;
+      const student = document.getElementById("student").value;
+      const grade = parseFloat(document.getElementById("grade").value);
+
+      let status = grade >= 80 ? "Ka Pass kw ah" : "Failed Ka!";
+
+      document.getElementById("result").innerHTML =
+        `Teacher: ${teacher}<br>
+         Student: ${student}<br>
+         Grade: ${grade}<br>
+         Result: ${status}`;
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log('Service Worker Registered'));
+    }
+  </script>
+
+</body>
+</html>
